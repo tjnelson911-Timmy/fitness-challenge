@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { UserPlus, Users, Trash2, Scale, Target, Flame as CalorieIcon } from 'lucide-react'
+import { UserPlus, Users, Trash2, Target, Flame as CalorieIcon } from 'lucide-react'
 import { getParticipantTotalPoints } from '../utils/storage'
 
 export default function Participants({
@@ -8,7 +8,6 @@ export default function Participants({
   onUpdate,
   onDelete,
   weightLogs,
-  onAddWeight,
 }) {
   const [showForm, setShowForm] = useState(false)
   const [name, setName] = useState('')
@@ -16,9 +15,6 @@ export default function Participants({
   const [goalWeight, setGoalWeight] = useState('')
   const [calorieTarget, setCalorieTarget] = useState('')
   const [goal, setGoal] = useState('weight loss')
-
-  const [weightParticipantId, setWeightParticipantId] = useState('')
-  const [weightValue, setWeightValue] = useState('')
 
   function handleSubmit(e) {
     e.preventDefault()
@@ -36,14 +32,6 @@ export default function Participants({
     setCalorieTarget('')
     setGoal('weight loss')
     setShowForm(false)
-  }
-
-  function handleWeightLog(e) {
-    e.preventDefault()
-    if (!weightParticipantId || !weightValue) return
-    const today = new Date().toISOString().split('T')[0]
-    onAddWeight(weightParticipantId, today, Number(weightValue))
-    setWeightValue('')
   }
 
   function getLatestWeight(participantId) {
@@ -132,45 +120,6 @@ export default function Participants({
           >
             Add Participant
           </button>
-        </form>
-      )}
-
-      {/* Weight logging */}
-      {participants.length > 0 && (
-        <form
-          onSubmit={handleWeightLog}
-          className="bg-bg-card rounded-2xl border border-border p-4 mb-5"
-        >
-          <div className="flex items-center gap-2 mb-3">
-            <Scale className="w-4 h-4 text-accent" />
-            <span className="font-semibold text-sm">Log Weight</span>
-          </div>
-          <div className="flex gap-2.5">
-            <select
-              value={weightParticipantId}
-              onChange={e => setWeightParticipantId(e.target.value)}
-              className={`flex-1 ${inputClass}`}
-            >
-              <option value="">Select person...</option>
-              {participants.map(p => (
-                <option key={p.id} value={p.id}>{p.name}</option>
-              ))}
-            </select>
-            <input
-              type="number"
-              step="0.1"
-              placeholder="lbs"
-              value={weightValue}
-              onChange={e => setWeightValue(e.target.value)}
-              className={`w-20 ${inputClass}`}
-            />
-            <button
-              type="submit"
-              className="bg-accent hover:bg-accent-dark text-white px-4 py-2.5 rounded-xl text-sm font-bold transition-colors shrink-0"
-            >
-              Log
-            </button>
-          </div>
         </form>
       )}
 
