@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { UserPlus, Users, Trash2, Target, Flame as CalorieIcon } from 'lucide-react'
+import { UserPlus, Users, Trash2, Scale, Target, Flame as CalorieIcon } from 'lucide-react'
 import { getParticipantTotalPoints } from '../utils/storage'
 
 export default function Participants({
