@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent: #0ea5e9;
+  --color-accent-dark: #0284c7;
+  --color-accent-light: #38bdf8;
+  --color-accent-glow: rgba(14, 165, 233, 0.15);
+  --color-bg-dark: #0c0f1a;
+  --color-bg-card: #151929;
+  --color-bg-card-hover: #1c2237;
+  --color-bg-input: #111528;
+  --color-text-primary: #eef2ff;
+  --color-text-secondary: #8b95b3;
+  --color-text-muted: #4f5a78;
+  --color-border: #1e2540;
+  --color-success: #34d399;
+  --color-success-muted: rgba(52, 211, 153, 0.15);
+  --color-danger: #f87171;
+  --color-gold: #fbbf24;
+  --color-silver: #9ca3af;
+  --color-bronze: #d97706;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Clean select/input styling */
+select, input[type="date"], input[type="number"], input[type="text"] {
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+input[type="range"] {
+  height: 6px;
+  border-radius: 3px;
+  accent-color: var(--color-accent);
+}
+
+/* Smooth page transitions */
+main {
+  animation: fadeIn 0.15s ease-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
